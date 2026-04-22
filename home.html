@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta Tech Solutions | Dashboard</title>
+    <style>
+        /* CSS - The Design */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #2ecc71;
+            --light: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            display: flex;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 250px;
+            background-color: var(--primary);
+            height: 100vh;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        nav h1 { font-size: 1.5rem; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+
+        nav ul { list-style: none; padding: 0; }
+
+        nav ul li { margin: 20px 0; }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--secondary); }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .status-on { color: var(--accent); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>BETA TECH</h1>
+        <ul>
+            <li><a href="index.html">🏠 Dashboard</a></li>
+            <li><a href="login.html">🔑 User Login</a></li>
+            <li><a href="employee_registration.html">👥 Employee Reg</a></li>
+            <li><a href="product_registration.html">📦 Product Reg</a></li>
+            <li><a href="feedback.html">💬 Feedback</a></li>
+            <li><a href="event_booking.html">📅 Event Booking</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="welcome-card">
+            <h2>Welcome back, Senior Developer</h2>
+            <p id="date-display"></p>
+            <p>System Status: <span class="status-on">● Online</span></p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>5</h3>
+                <p>Forms Integrated</p>
+            </div>
+            <div class="card">
+                <h3>5</h3>
+                <p>Team Developers</p>
+            </div>
+            <div class="card">
+                <h3>Musanze</h3>
+                <p>Headquarters</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // JavaScript - The Logic
+        function updateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date-display').innerText = "Today is " + now.toLocaleDateString(undefined, options);
+        }
+
+        updateTime();
+    </script>
+</body>
+</html>
